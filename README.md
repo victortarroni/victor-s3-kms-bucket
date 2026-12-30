@@ -174,3 +174,30 @@ bucket_name = "victor-s3-kms-bucket"
 project     = "my_test_project"
 environment = "production"
 ```
+
+# Troubleshooting and Lessons Learned
+
+
+## 1. Terraform Module Input Variables
+
+**Problem:** The root module initially used argument names that did not match the child module's declared variables.
+
+**Solution:** Aligned the module arguments with the child module's `variables.tf` declarations.
+
+**What I learned:** Terraform child modules receive input values through explicitly declared variables.
+
+## 2. KMS Key ARN Integration
+
+**Problem:** The S3 module needed the ARN of the KMS key to configure SSE-KMS encryption.
+
+**Solution:** Passed `aws_kms_key.this.arn` from the root module into the child module through `kms_key_arn`.
+
+**What I learned:** How to reference resources across Terraform modules and establish dependencies.
+
+## 3. Root Module vs Child Module Outputs
+
+**Problem:** Understanding how outputs are exposed between modules.
+
+**Solution:** Used resource references inside the child module and module output references inside the root environment.
+
+**What I learned:** How Terraform exposes infrastructure information through module outputs.

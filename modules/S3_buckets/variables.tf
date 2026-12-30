@@ -12,3 +12,8 @@ variable "environment" {
   description = "The environment"
   type        = string
 }
+
+variable "kms_key_arn" {
+  description = "The ARN of the KMS key to use for server-side encryption"
+  type        = string
+}
